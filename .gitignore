@@ -1,0 +1,21 @@
+# Environment variables & secrets
+.env
+*.env
+
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# LockIn local runtime data
+.lockin/
+lockin.db
+
+# PyInstaller build output (LockIn.spec is kept — it's the build recipe, not output)
+build/
+dist/

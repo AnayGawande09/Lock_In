@@ -1,0 +1,309 @@
+/* =========================================================================
+   LockIn Application-Wide Soft Dark Theme QSS
+   Clean, Minimalist, High-Readability Focus Palette
+   ========================================================================= */
+
+/* --- Global Widget Defaults --- */
+QWidget {
+    background-color: #181825;
+    color: #CDD6F4;
+    font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    selection-background-color: #45475A;
+    selection-color: #CDD6F4;
+}
+
+QMainWindow, QDialog, QStackedWidget {
+    background-color: #181825;
+}
+
+/* --- Container Cards & Panels --- */
+#welcomeCard {
+    background-color: #1E1E2E;
+    border: 1px solid #313244;
+    border-radius: 16px;
+}
+
+#sidebarFrame, #viewerFrame, #todoFrame, #aiPanelFrame {
+    background-color: #1E1E2E;
+    border: 1px solid #313244;
+    border-radius: 12px;
+}
+
+#timerBox {
+    background-color: #11111B;
+    border: 2px solid #313244;
+    border-radius: 12px;
+    padding: 4px 14px;
+}
+
+#fileItemFrame {
+    background-color: #181825;
+    border: 1px solid #313244;
+    border-radius: 8px;
+}
+
+#fileItemFrame:hover {
+    border-color: #45475A;
+    background-color: #1E1E2E;
+}
+
+/* --- Typography & Labels --- */
+#titleLabel {
+    font-size: 26px;
+    font-weight: 700;
+    color: #CDD6F4;
+    letter-spacing: 0.3px;
+}
+
+#subtitleLabel {
+    font-size: 15px;
+    font-weight: 400;
+    color: #A6ADC8;
+}
+
+#appNameLabel {
+    font-size: 20px;
+    font-weight: 800;
+    color: #CBA6F7;
+    letter-spacing: 0.5px;
+}
+
+#timerDisplay {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: #F5E0DC;
+    letter-spacing: 2px;
+}
+
+#fileNameLabel {
+    font-weight: 600;
+    font-size: 13px;
+    color: #CDD6F4;
+}
+
+#fileMetaLabel {
+    font-size: 11px;
+    color: #A6ADC8;
+}
+
+/* --- Buttons --- */
+QPushButton {
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 7px 14px;
+    border: none;
+}
+
+/* Primary Action Buttons (Set Timer, Start Session) */
+QPushButton#setTimerBtn {
+    background-color: #89B4FA;
+    color: #11111B;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 24px;
+    min-height: 20px;
+}
+
+QPushButton#setTimerBtn:hover {
+    background-color: #B4BEFE;
+}
+
+QPushButton#setTimerBtn:pressed {
+    background-color: #74C7EC;
+}
+
+/* Secondary Buttons (Theme toggle, Back, Reset, Add) */
+QPushButton#themeToggleBtn {
+    background-color: #313244;
+    color: #CDD6F4;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 6px 12px;
+    border: 1px solid #45475A;
+}
+
+QPushButton#themeToggleBtn:hover {
+    background-color: #45475A;
+    border-color: #585B70;
+}
+
+QPushButton#themeToggleBtn:pressed {
+    background-color: #585B70;
+}
+
+/* Upload Files Button */
+QPushButton#uploadFilesBtn {
+    background-color: #313244;
+    color: #89B4FA;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 16px;
+    border: 1px dashed #89B4FA;
+}
+
+QPushButton#uploadFilesBtn:hover {
+    background-color: #45475A;
+    color: #B4BEFE;
+}
+
+/* Remove / Delete Buttons */
+QPushButton#removeFileBtn {
+    background-color: transparent;
+    color: #F38BA8;
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+QPushButton#removeFileBtn:hover {
+    background-color: #F38BA8;
+    color: #11111B;
+}
+
+/* --- Input Fields (QLineEdit, QTextEdit, QSpinBox) --- */
+QLineEdit, QTextEdit, QTextBrowser, QSpinBox {
+    background-color: #11111B;
+    color: #CDD6F4;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+QLineEdit:focus, QTextEdit:focus, QSpinBox:focus {
+    border-color: #89B4FA;
+}
+
+QGroupBox {
+    border: 1px solid #313244;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: 600;
+    color: #CDD6F4;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+}
+
+/* --- Sidebar List Widget --- */
+QListWidget {
+    background-color: #11111B;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    padding: 4px;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 3px;
+    color: #CDD6F4;
+}
+
+QListWidget::item:hover {
+    background-color: #1E1E2E;
+}
+
+QListWidget::item:selected {
+    background-color: #313244;
+    color: #CBA6F7;
+    font-weight: 700;
+}
+
+/* --- Todo Checkboxes --- */
+QCheckBox {
+    color: #CDD6F4;
+    font-size: 13px;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid #45475A;
+    background-color: #11111B;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #89B4FA;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #89B4FA;
+    border-color: #89B4FA;
+    image: url(none);
+}
+
+/* --- Chatbot Bubbles --- */
+#userChatBubble {
+    background-color: #89B4FA;
+    color: #11111B;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#aiChatBubble {
+    background-color: #313244;
+    color: #CDD6F4;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* --- Soft ScrollBars --- */
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #313244;
+    min-height: 20px;
+    border-radius: 3px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #45475A;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #313244;
+    min-width: 20px;
+    border-radius: 3px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #45475A;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
