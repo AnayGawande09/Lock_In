@@ -82,7 +82,7 @@ class MainWindow(QMainWindow):
         self.stacked_widget.setCurrentIndex(1)
 
     def navigate_to_focus_session(self, duration_seconds: int, files: list,
-                                   blocked_apps: list, blocked_domains: list):
+                                   blocked_apps: list = None, blocked_domains: list = None):
         """Navigate from Session Setup to Focus Session Page."""
         self.focus_session_screen.start_session(duration_seconds, files, blocked_apps, blocked_domains)
         self.stacked_widget.setCurrentIndex(2)

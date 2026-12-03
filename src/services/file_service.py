@@ -2,9 +2,15 @@
 File Management Service for processing uploaded study materials and metadata.
 """
 
+import logging
+import re
+import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Optional, Dict, Tuple
+from typing import Optional, Dict, Tuple, List
 from src.models.document_model import DocumentItem
+
+logger = logging.getLogger(__name__)
 
 
 class FileService:
@@ -128,3 +134,95 @@ class FileService:
             return ("text", content)
         except Exception as e:
             return ("text", f"Error reading text file: {e}")
+
+    @classmethod
+    def extract_pdf_pages(cls, file_path_str: str) -> List[str]:
+        """
+        Extracts per-page text from a PDF file using pypdf (if installed) or PySide6 QPdfDocument.
+        Returns a list of page strings, or an empty list if extraction fails.
+        """
+        path = Path(file_path_str)
+        if not path.exists() or not path.is_file():
+            return []
+
+        try:
+            import pypdf  # type: ignore
+            reader = pypdf.PdfReader(str(path))
+            return [(page.extract_text() or "").strip() for page in reader.pages]
+        except Exception:
+            pass
+
+        try:
+            from PySide6.QtPdf import QPdfDocument
+            pdf_doc = QPdfDocument()
+            err = pdf_doc.load(str(path))
+            if err != QPdfDocument.Error.None_:
+                return []
+            page_count = pdf_doc.pageCount()
+            pages: List[str] = []
+            for idx in range(page_count):
+                selection = pdf_doc.getAllText(idx)
+                pages.append((selection.text() or "").strip() if selection.isValid() else "")
+            return pages
+        except Exception as e:
+            logger.debug("PDF extraction failed for %s: %s", file_path_str, e)
+            return []
+
+    @classmethod
+    def extract_docx_text(cls, file_path_str: str) -> str:
+        """
+        Extracts readable paragraph text from a .docx archive without external dependencies.
+        """
+        path = Path(file_path_str)
+        if not path.exists() or not path.is_file():
+            return ""
+        try:
+            with zipfile.ZipFile(path, "r") as zf:
+                if "word/document.xml" not in zf.namelist():
+                    return ""
+                xml_bytes = zf.read("word/document.xml")
+            root = ET.fromstring(xml_bytes)
+            ns_w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+            paragraphs: List[str] = []
+            for p_elem in root.iter(f"{ns_w}p"):
+                runs = [t.text for t in p_elem.iter(f"{ns_w}t") if t.text]
+                line = "".join(runs).strip()
+                if line:
+                    paragraphs.append(line)
+            return "\n\n".join(paragraphs)
+        except (zipfile.BadZipFile, ET.ParseError, OSError) as e:
+            logger.debug("DOCX extraction failed for %s: %s", file_path_str, e)
+            return ""
+
+    @classmethod
+    def extract_pptx_slides(cls, file_path_str: str) -> List[str]:
+        """
+        Extracts slide text in slide order from a .pptx archive without external dependencies.
+        """
+        path = Path(file_path_str)
+        if not path.exists() or not path.is_file():
+            return []
+        try:
+            with zipfile.ZipFile(path, "r") as zf:
+                slide_names = [
+                    name for name in zf.namelist()
+                    if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)
+                ]
+                slide_names.sort(
+                    key=lambda n: int(re.search(r"slide(\d+)\.xml$", n).group(1))
+                )
+                ns_a = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+                slides: List[str] = []
+                for slide_name in slide_names:
+                    root = ET.fromstring(zf.read(slide_name))
+                    lines: List[str] = []
+                    for p_elem in root.iter(f"{ns_a}p"):
+                        runs = [t.text for t in p_elem.iter(f"{ns_a}t") if t.text]
+                        line = "".join(runs).strip()
+                        if line:
+                            lines.append(line)
+                    slides.append("\n".join(lines))
+                return slides
+        except (zipfile.BadZipFile, ET.ParseError, OSError) as e:
+            logger.debug("PPTX extraction failed for %s: %s", file_path_str, e)
+            return []

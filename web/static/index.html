@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockIn</title>
+<meta name="description" content="LockIn locks you into one study session and uses Gemini to tutor and quiz you on your own notes.">
+<link rel="icon" href="/static/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f6fa; --surface: #ffffff; --surface-2: #eeeef4; --border: #dcdce6;
+  --text: #1a1b20; --muted: #5d5d6e; --accent: #5b5ef0; --accent-soft: #e4e4ff;
+  --accent-text: #ffffff; --danger: #d6455d; --ok: #1f9d6b; --warn: #c98a12;
+  --shadow: 0 10px 40px rgba(30, 30, 60, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0e12; --surface: #1a1b20; --surface-2: #1f1f24; --border: #343439;
+    --text: #e3e2e8; --muted: #908fa0; --accent: #8083ff; --accent-soft: #292a4a;
+    --accent-text: #0d0e12; --danger: #ff6b81; --ok: #4fd69c; --warn: #f2b84b;
+    --shadow: 0 10px 40px rgba(0, 0, 0, .4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0e12; --surface: #1a1b20; --surface-2: #1f1f24; --border: #343439;
+  --text: #e3e2e8; --muted: #908fa0; --accent: #8083ff; --accent-soft: #292a4a;
+  --accent-text: #0d0e12; --danger: #ff6b81; --ok: #4fd69c; --warn: #f2b84b;
+  --shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, sans-serif; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+.muted { color: var(--muted); }
+.mono { font-family: "JetBrains Mono", monospace; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 12px; }
+
+/* nav + hero */
+nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; padding: 48px 0 72px; }
+.hero h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: -.03em; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 19px; max-width: 34em; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero img { width: 100%; max-width: 360px; justify-self: center; filter: drop-shadow(0 20px 40px rgba(128, 131, 255, .25)); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+section { padding: 56px 0; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.features .card { box-shadow: none; }
+.features h3 { font-size: 17px; }
+.features p { margin: 0; color: var(--muted); font-size: 15px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); }
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; }
+.yes { color: var(--ok); font-weight: 700; } .no { color: var(--muted); }
+#video-section { display: none; }
+#video-section video { width: 100%; border-radius: 20px; border: 1px solid var(--border); }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+/* setup */
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.preset { padding: 10px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; }
+.preset.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+label.field { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+input[type=number], textarea, input[type=text] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+textarea { resize: vertical; min-height: 80px; }
+.drop { border: 2px dashed var(--border); border-radius: 16px; padding: 28px 16px; text-align: center; cursor: pointer; transition: .15s; }
+.drop.over, .drop:hover { border-color: var(--accent); background: var(--accent-soft); }
+.files { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.files li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+.files li button { background: none; border: 0; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface-2); border-radius: 14px; padding: 14px; }
+.stat b { display: block; font-size: 24px; }
+.stat span { font-size: 13px; color: var(--muted); }
+.rules { font-size: 14px; color: var(--muted); padding-left: 18px; margin: 12px 0 0; }
+
+/* focus mode */
+#focus { position: fixed; inset: 0; background: var(--bg); display: none; grid-template-columns: 1fr 380px; grid-template-rows: auto 1fr; z-index: 50; }
+#focus.on { display: grid; }
+.fbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+.timer { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .02em; }
+.progress { flex: 1; min-width: 120px; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress div { height: 100%; background: var(--accent); width: 0; transition: width 1s linear; }
+.strikes { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.strikes i { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); }
+.strikes i.hit { background: var(--danger); border-color: var(--danger); }
+.doc-pane { overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.tabs { display: flex; gap: 6px; padding: 10px 16px 0; overflow-x: auto; }
+.tab { padding: 8px 12px; border-radius: 10px 10px 0 0; border: 1px solid var(--border); border-bottom: 0; background: var(--surface-2); color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tab.active { background: var(--surface); color: var(--text); }
+.doc-body { flex: 1; overflow: auto; margin: 0 16px 16px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 0 14px 14px 14px; white-space: pre-wrap; font-size: 15px; line-height: 1.7; }
+.goals { margin: 16px 16px 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; }
+.chat { border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+.chat header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.msgs { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 10px 14px; border-radius: 14px; max-width: 92%; font-size: 14px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-text); }
+.msg.ai { align-self: flex-start; background: var(--surface-2); }
+.msg.err { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+.chat form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+.chat form input { flex: 1; }
+
+/* overlays */
+.overlay { position: fixed; inset: 0; background: rgba(5, 5, 10, .72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.overlay.on { display: flex; }
+.overlay .card { max-width: 520px; width: 100%; }
+.opts { display: grid; gap: 8px; margin: 16px 0; }
+.opt { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent); }
+.opt.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 15%, transparent); }
+.big-emoji { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-size: 14px; z-index: 200; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+
+@media (max-width: 860px) {
+  .hero, .setup { grid-template-columns: 1fr; }
+  .hero img { max-width: 220px; order: -1; }
+  .features { grid-template-columns: 1fr; }
+  #focus { grid-template-columns: 1fr; grid-template-rows: auto 1fr 45vh; }
+  .chat { border-left: 0; border-top: 1px solid var(--border); }
+  .timer { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="/static/logo.png" alt="">LockIn</a>
+    <div style="display:flex;gap:8px">
+      <button class="btn small" id="theme-btn" aria-label="Toggle theme">Theme</button>
+      <a class="btn small" href="https://github.com/AnayGawande09/Lock_In" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="pill">Focus lock + Gemini study tutor</span>
+      <h1>Lock in. <span>Actually learn.</span></h1>
+      <p class="muted">LockIn locks your computer into one study session, keeps your notes open beside you, and uses Gemini to tutor and quiz you on your own material until the timer runs out.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/AnayGawande09/Lock_In/releases/latest" target="_blank" rel="noopener">Download for Windows</a>
+        <a class="btn" href="#try">Try it in your browser</a>
+      </div>
+    </div>
+    <img src="/static/mascot.png" alt="LockIn mascot">
+  </header>
+</div>
+
+<!-- Demo video: drop the file in web/static/demo.mp4 and set display:block on #video-section -->
+<section id="video-section">
+  <div class="wrap">
+    <h2>See the full lock on Windows</h2>
+    <video src="/static/demo.mp4" controls playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>One session. No escape. Real recall.</h2>
+    <p class="muted" style="margin-bottom:24px">Most focus apps only block distractions. LockIn also checks that you're learning.</p>
+    <div class="features">
+      <div class="card"><h3>OS-level lock</h3><p>Fullscreen, taskbar hidden, Win key, Alt+Tab and Alt+F4 blocked until the timer ends. Task Manager stays available as a safety valve.</p></div>
+      <div class="card"><h3>App &amp; site blocking</h3><p>Pick the apps and websites that pull you away. They're closed or blocked for the session and restored after.</p></div>
+      <div class="card"><h3>Gemini study tutor</h3><p>Ask questions about the exact notes you have open. Answers are grounded in your material.</p></div>
+      <div class="card"><h3>Pop-up quizzes</h3><p>Gemini writes multiple-choice questions from your documents mid-session: recall, concept and application.</p></div>
+      <div class="card"><h3>Built-in viewer</h3><p>PDFs, slides, Word docs, images and text open inside LockIn, so there's no reason to leave.</p></div>
+      <div class="card"><h3>Streaks that mean something</h3><p>A session only counts if you finish it. Track your streak, sessions and total focus time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Windows app vs. browser demo</h2>
+    <p class="muted">Browsers can't lock your computer, so the web demo enforces focus by catching you when you leave, and that costs you.</p>
+    <div class="card" style="padding:8px 16px;overflow-x:auto">
+      <table class="compare">
+        <thead><tr><th>Feature</th><th>Windows app</th><th>Browser demo</th></tr></thead>
+        <tbody>
+          <tr><td>Fullscreen session timer</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Gemini study tutor</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Gemini pop-up quizzes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Detect leaving the session</td><td class="yes">Blocked outright</td><td class="yes">Pause + strike</td></tr>
+          <tr><td>Block Alt+Tab, Win key, taskbar</td><td class="yes">Yes</td><td class="no">Not possible in a browser</td></tr>
+          <tr><td>Close distracting apps, block sites</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>Office docs and images</td><td class="yes">Yes</td><td class="no">PDF and text only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <h2>Try a focus session</h2>
+    <p class="muted" style="margin-bottom:24px">Add your notes, pick a duration and start. Leave the tab or exit fullscreen and you get a strike. Three strikes and the session fails.</p>
+    <div class="setup">
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><b id="st-streak">0</b><span>day streak</span></div>
+          <div class="stat"><b id="st-sessions">0</b><span>sessions</span></div>
+          <div class="stat"><b id="st-time">0m</b><span>focus time</span></div>
+        </div>
+        <label class="field">Duration</label>
+        <div class="presets" id="presets">
+          <button class="preset" data-min="2">2 min demo</button>
+          <button class="preset active" data-min="25">25 min</button>
+          <button class="preset" data-min="50">50 min</button>
+          <button class="preset" data-min="0">Custom</button>
+        </div>
+        <input type="number" id="custom-min" min="1" max="240" placeholder="Minutes" style="display:none;margin-bottom:12px">
+        <label class="field" for="goals">Goals for this session (optional)</label>
+        <textarea id="goals" placeholder="e.g. Finish chapter 4, understand backpropagation"></textarea>
+        <ul class="rules">
+          <li>Quizzes appear every few minutes when you have notes loaded.</li>
+          <li>Only sessions you finish count toward your streak.</li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column">
+        <label class="field" style="margin-top:0">Study material</label>
+        <div class="drop" id="drop" tabindex="0" role="button">
+          <strong>Drop PDFs or text files here</strong><br><span class="muted" style="font-size:14px">or click to browse (PDF, TXT, MD)</span>
+          <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.py,.json,.csv" hidden>
+        </div>
+        <ul class="files" id="file-list"></ul>
+        <div style="flex:1"></div>
+        <button class="btn primary" id="start-btn" style="margin-top:20px;justify-content:center;padding:16px">Lock in</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">LockIn. Built with Python, PySide6, Google Gemini and Google Cloud Run. <a href="https://github.com/AnayGawande09/Lock_In" target="_blank" rel="noopener">Source on GitHub</a>.</div>
+</footer>
+
+<!-- Focus mode -->
+<div id="focus" aria-live="polite">
+  <div class="fbar">
+    <img src="/static/logo.png" alt="" width="28" height="28" style="border-radius:7px">
+    <div class="timer" id="timer">25:00</div>
+    <div class="progress"><div id="progress"></div></div>
+    <div class="strikes" title="Leaving the session gives you a strike">Strikes <i></i><i></i><i></i></div>
+    <button class="btn small" id="quiz-now">Quiz me</button>
+    <button class="btn small" id="giveup">Give up</button>
+  </div>
+  <div class="doc-pane">
+    <div class="goals" id="goals-view" hidden></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="doc-body" id="doc-body"></div>
+  </div>
+  <aside class="chat">
+    <header><strong>LockIn AI</strong><span class="muted" style="font-size:13px">Gemini</span></header>
+    <div class="msgs" id="msgs"></div>
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask about your notes..." autocomplete="off">
+      <button class="btn primary small" type="submit">Send</button>
+    </form>
+  </aside>
+</div>
+
+<!-- Away overlay -->
+<div class="overlay" id="away">
+  <div class="card" style="text-align:center">
+    <div class="big-emoji">&#9888;&#65039;</div>
+    <h2>You left LockIn</h2>
+    <p class="muted" id="away-text">The timer is paused. That's a strike.</p>
+    <button class="btn primary" id="resume-btn">Back to focus</button>
+  </div>
+</div>
+
+<!-- Quiz overlay -->
+<div class="overlay" id="quiz">
+  <div class="card">
+    <span class="pill" id="quiz-type">Quick check</span>
+    <h3 id="quiz-q">Loading question...</h3>
+    <div class="opts" id="quiz-opts"></div>
+    <p class="muted" id="quiz-exp" style="font-size:14px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn small" id="quiz-skip">Skip</button>
+      <button class="btn primary small" id="quiz-close" hidden>Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Result overlay -->
+<div class="overlay" id="result">
+  <div class="card" style="text-align:center">
+    <div class="big-emoji" id="res-emoji"></div>
+    <h2 id="res-title"></h2>
+    <p class="muted" id="res-text"></p>
+    <button class="btn primary" id="res-close">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const MAX_STRIKES = 3;
+  const QUIZ_EVERY_MS = 4 * 60 * 1000;
+
+  // ---------- storage (per-browser convenience only) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("lockin." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("lockin." + k, JSON.stringify(v)); } catch {} },
+  };
+
+  // ---------- theme ----------
+  const applyTheme = (t) => { if (t) document.documentElement.dataset.theme = t; };
+  applyTheme(store.get("theme", null));
+  $("theme-btn").onclick = () => {
+    const cur = document.documentElement.dataset.theme
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("theme", next);
+  };
+
+  // ---------- toast ----------
+  let toastT;
+  const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); };
+
+  // ---------- stats ----------
+  const dayKey = (d) => d.toISOString().slice(0, 10);
+  function renderStats() {
+    const s = store.get("stats", { sessions: 0, minutes: 0, days: [] });
+    $("st-sessions").textContent = s.sessions;
+    $("st-time").textContent = s.minutes >= 60 ? `${Math.floor(s.minutes / 60)}h ${s.minutes % 60}m` : `${s.minutes}m`;
+    let streak = 0; const d = new Date();
+    if (!s.days.includes(dayKey(d))) d.setDate(d.getDate() - 1);
+    while (s.days.includes(dayKey(d))) { streak++; d.setDate(d.getDate() - 1); }
+    $("st-streak").textContent = streak;
+  }
+  function recordSession(minutes) {
+    const s = store.get("stats", { sessions: 0, minutes: 0, days: [] });
+    s.sessions++; s.minutes += minutes;
+    const today = dayKey(new Date());
+    if (!s.days.includes(today)) s.days.push(today);
+    s.days = s.days.slice(-400);
+    store.set("stats", s); renderStats();
+  }
+  renderStats();
+
+  // ---------- setup: duration ----------
+  let minutes = 25;
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".preset"); if (!b) return;
+    document.querySelectorAll(".preset").forEach((p) => p.classList.toggle("active", p === b));
+    const m = +b.dataset.min;
+    $("custom-min").style.display = m ? "none" : "block";
+    if (m) minutes = m; else $("custom-min").focus();
+  });
+  $("custom-min").addEventListener("input", (e) => { minutes = Math.max(1, Math.min(240, +e.target.value || 1)); });
+
+  // ---------- setup: documents ----------
+  const docs = [];
+  function renderFiles() {
+    $("file-list").innerHTML = "";
+    docs.forEach((d, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span></span><button aria-label="Remove">&#10005;</button>`;
+      li.firstChild.textContent = d.name + (d.truncated ? " (trimmed)" : "");
+      li.lastChild.onclick = () => { docs.splice(i, 1); renderFiles(); };
+      $("file-list").appendChild(li);
+    });
+  }
+  async function addFiles(files) {
+    for (const f of files) {
+      const li = document.createElement("li");
+      li.textContent = `Reading ${f.name}...`;
+      $("file-list").appendChild(li);
+      const fd = new FormData(); fd.append("file", f);
+      try {
+        const r = await fetch("/api/extract", { method: "POST", body: fd });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Upload failed");
+        docs.push(j);
+      } catch (err) { toast(`${f.name}: ${err.message}`); }
+      renderFiles();
+    }
+  }
+  const drop = $("drop");
+  drop.onclick = () => $("file-input").click();
+  drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file-input").click(); } };
+  $("file-input").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); };
+
+  // ---------- focus session ----------
+  let S = null; // active session state
+  const allText = () => docs.map((d) => d.text).join("\n\n");
+  const fmt = (ms) => { const t = Math.ceil(ms / 1000); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(s).padStart(2, "0"); };
+
+  function showDoc(i) {
+    document.querySelectorAll(".tab").forEach((t, j) => t.classList.toggle("active", i === j));
+    $("doc-body").textContent = docs[i]?.text || "";
+    $("doc-body").scrollTop = 0;
+  }
+
+  $("start-btn").onclick = async () => {
+    if (!minutes) { toast("Pick a duration first"); return; }
+    const total = minutes * 60 * 1000;
+    S = { total, remaining: total, last: performance.now(), strikes: 0, away: false, quizOpen: false,
+          nextQuiz: QUIZ_EVERY_MS, asked: [], round: 0, correct: 0, quizzes: 0, history: [] };
+
+    $("tabs").innerHTML = "";
+    if (docs.length) {
+      docs.forEach((d, i) => { const t = document.createElement("button"); t.className = "tab"; t.textContent = d.name; t.onclick = () => showDoc(i); $("tabs").appendChild(t); });
+      showDoc(0);
+    } else {
+      $("doc-body").textContent = "No study material loaded. You can still use the timer and ask LockIn AI anything.\n\nTip: add a PDF or notes before your next session to get quizzes based on your material.";
+    }
+    const g = $("goals").value.trim();
+    $("goals-view").hidden = !g; $("goals-view").textContent = g ? "Goals: " + g : "";
+    $("msgs").innerHTML = "";
+    addMsg("ai", docs.length ? `Locked in for ${minutes} minutes with ${docs.length} document${docs.length > 1 ? "s" : ""}. Ask me anything about them.` : `Locked in for ${minutes} minutes. Ask me anything.`);
+    document.querySelectorAll(".strikes i").forEach((i) => i.classList.remove("hit"));
+    $("focus").classList.add("on");
+    document.body.style.overflow = "hidden";
+    try { await document.documentElement.requestFullscreen(); } catch {}
+    S.timer = setInterval(tick, 250);
+    tick();
+  };
+
+  function tick() {
+    if (!S) return;
+    const now = performance.now();
+    const dt = now - S.last; S.last = now;
+    if (!S.away && !S.quizOpen) {
+      S.remaining -= dt;
+      if (docs.length) { S.nextQuiz -= dt; if (S.nextQuiz <= 0) { S.nextQuiz = QUIZ_EVERY_MS; openQuiz(); } }
+    }
+    $("timer").textContent = fmt(Math.max(0, S.remaining));
+    $("progress").style.width = (100 * (1 - S.remaining / S.total)).toFixed(2) + "%";
+    document.title = `${fmt(Math.max(0, S.remaining))} - LockIn`;
+    if (S.remaining <= 0) finish(true);
+  }
+
+  function strike(reason) {
+    if (!S || S.away || S.ending) return;
+    S.away = true;
+    S.strikes++;
+    document.querySelectorAll(".strikes i").forEach((i, j) => i.classList.toggle("hit", j < S.strikes));
+    if (S.strikes >= MAX_STRIKES) { finish(false); return; }
+    const left = MAX_STRIKES - S.strikes;
+    $("away-text").textContent = `${reason} The timer is paused. Strike ${S.strikes} of ${MAX_STRIKES}: ${left} more and this session fails.`;
+    $("away").classList.add("on");
+  }
+  $("resume-btn").onclick = async () => {
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch {}
+    $("away").classList.remove("on");
+    if (S) { S.away = false; S.last = performance.now(); }
+  };
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden) strike("You switched away from the tab."); });
+  window.addEventListener("blur", () => { setTimeout(() => { if (S && !document.hasFocus()) strike("You clicked into another window."); }, 150); });
+  document.addEventListener("fullscreenchange", () => { if (S && !document.fullscreenElement && !S.ending) strike("You exited fullscreen."); });
+  window.addEventListener("beforeunload", (e) => { if (S) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("giveup").onclick = () => {
+    if (!S) return;
+    S.ending = true; // the confirm dialog steals focus; don't count it as leaving
+    const ok = confirm("Give up? This session won't count toward your streak.");
+    if (ok) { finish(false, true); return; }
+    S.ending = false; S.last = performance.now();
+  };
+
+  function finish(completed, gaveUp) {
+    if (!S) return;
+    clearInterval(S.timer);
+    const done = S; S.ending = true; S = null;
+    document.title = "LockIn";
+    ["away", "quiz"].forEach((id) => $(id).classList.remove("on"));
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    $("focus").classList.remove("on");
+    document.body.style.overflow = "";
+    const mins = Math.round(done.total / 60000);
+    const quizLine = done.quizzes ? ` Quiz score: ${done.correct}/${done.quizzes}.` : "";
+    if (completed) {
+      recordSession(mins);
+      $("res-emoji").textContent = "\u{1F3C6}";
+      $("res-title").textContent = "Session complete";
+      $("res-text").textContent = `${mins} minutes of focus, ${done.strikes} strike${done.strikes === 1 ? "" : "s"}.${quizLine} Added to your streak.`;
+    } else {
+      $("res-emoji").textContent = "\u{1F494}";
+      $("res-title").textContent = gaveUp ? "Session abandoned" : "Session failed";
+      $("res-text").textContent = (gaveUp ? "You ended the session early." : `You left ${MAX_STRIKES} times.`) + quizLine + " It doesn't count toward your streak. On Windows, LockIn wouldn't have let you leave.";
+    }
+    $("result").classList.add("on");
+  }
+  $("res-close").onclick = () => $("result").classList.remove("on");
+
+  // ---------- chat ----------
+  function addMsg(kind, text) {
+    const m = document.createElement("div");
+    m.className = "msg " + kind;
+    m.textContent = text;
+    $("msgs").appendChild(m); $("msgs").scrollTop = $("msgs").scrollHeight;
+    return m;
+  }
+  $("chat-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const input = $("chat-input"); const prompt = input.value.trim();
+    if (!prompt || !S) return;
+    input.value = "";
+    addMsg("user", prompt);
+    const pending = addMsg("ai", "Thinking...");
+    const activeTab = [...document.querySelectorAll(".tab")].findIndex((t) => t.classList.contains("active"));
+    const doc = (docs[activeTab] || docs[0])?.text || "";
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, doc, history: S.history }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Request failed");
+      pending.textContent = j.reply.replace(/\*\*(.+?)\*\*/g, "$1");
+      S?.history.push({ role: "user", text: prompt }, { role: "ai", text: j.reply });
+    } catch (err) { pending.className = "msg err"; pending.textContent = err.message; }
+    $("msgs").scrollTop = $("msgs").scrollHeight;
+  };
+
+  // ---------- quiz ----------
+  $("quiz-now").onclick = () => { if (!docs.length) { toast("Add study material to get quizzes"); return; } openQuiz(); };
+  async function openQuiz() {
+    if (!S || S.quizOpen || S.away) return;
+    S.quizOpen = true;
+    $("quiz-type").textContent = "Quick check";
+    $("quiz-q").textContent = "Gemini is writing a question from your notes...";
+    $("quiz-opts").innerHTML = ""; $("quiz-exp").textContent = "";
+    $("quiz-close").hidden = true; $("quiz-skip").hidden = false;
+    $("quiz").classList.add("on");
+    try {
+      const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ doc: allText(), previous: S.asked, round: S.round++ }) });
+      const q = await r.json();
+      if (!r.ok) throw new Error(q.error || "Quiz failed");
+      if (q.skip) throw new Error("Not enough content in this part of your notes. Try again.");
+      if (!S) return;
+      S.asked.push(q.question);
+      $("quiz-type").textContent = (q.question_type || "Quick check").toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
+      $("quiz-q").textContent = q.question;
+      q.options.forEach((o, i) => {
+        const b = document.createElement("button"); b.className = "opt"; b.textContent = o;
+        b.onclick = () => answer(q, i);
+        $("quiz-opts").appendChild(b);
+      });
+    } catch (err) {
+      $("quiz-q").textContent = err.message;
+      $("quiz-skip").hidden = true; $("quiz-close").hidden = false;
+    }
+  }
+  function answer(q, i) {
+    const btns = [...document.querySelectorAll(".opt")];
+    btns.forEach((b, j) => { b.disabled = true; if (j === q.correct_index) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); });
+    if (!S) return;
+    S.quizzes++;
+    if (i === q.correct_index) S.correct++;
+    $("quiz-exp").textContent = (i === q.correct_index ? "Correct. " : "Not quite. ") + q.explanation;
+    $("quiz-skip").hidden = true; $("quiz-close").hidden = false;
+  }
+  const closeQuiz = () => { $("quiz").classList.remove("on"); if (S) { S.quizOpen = false; S.last = performance.now(); } };
+  $("quiz-skip").onclick = closeQuiz;
+  $("quiz-close").onclick = closeQuiz;
+})();
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ if ENV_PATH.exists():
 else:
     dotenv.load_dotenv()
 
-DEFAULT_MODEL = "gemini-2.0-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 
 SYSTEM_PROMPT = (
     "You are LockIn AI, an intelligent, helpful study companion embedded in the LockIn desktop focus suite. "

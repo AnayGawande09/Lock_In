@@ -307,3 +307,1768 @@ QScrollBar::handle:horizontal:hover {
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     width: 0px;
 }
+
+/* =========================================================================
+   Stitch Welcome Screen Components (Dark Mode)
+   ========================================================================= */
+
+#stitchHeader {
+    background-color: #0d0e12;
+    border-bottom: 1px solid #292a2e;
+    min-height: 60px;
+    max-height: 60px;
+}
+
+#stitchHeader QLabel {
+    background-color: transparent;
+}
+
+#stitchHeader QFrame {
+    background-color: transparent;
+}
+
+#headerLogoText {
+    font-family: "Geist", "Segoe UI", "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#headerBadge {
+    background-color: #343439;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9px;
+    padding: 3px 8px;
+    letter-spacing: 0.5px;
+}
+
+#statusPill {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 3px 10px;
+}
+
+#statusPill QLabel {
+    background-color: transparent;
+    color: #c7c4d7;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#themeContainer {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 15px;
+    padding: 2px 3px;
+}
+
+#themeSubBtn {
+    background-color: transparent;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+    min-width: 25px;
+    max-width: 25px;
+    min-height: 25px;
+    max-height: 25px;
+    padding: 0px;
+    color: #908fa0;
+}
+
+#themeSubBtn:hover {
+    background-color: #292a2e;
+    color: #e3e2e8;
+}
+
+#themeSubBtnActive {
+    background-color: #292a2e;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+    min-width: 25px;
+    max-width: 25px;
+    min-height: 25px;
+    max-height: 25px;
+    padding: 0px;
+    color: #e3e2e8;
+}
+
+#headerBlockedBtn {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+    padding: 4px 12px;
+    color: #c7c4d7;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#headerBlockedBtn:hover {
+    background-color: #292a2e;
+    color: #e3e2e8;
+}
+
+#welcomeCardStitch {
+    background-color: #1a1b20;
+    border: 1px solid #343439;
+    border-radius: 22px;
+}
+
+#welcomeCardStitch QLabel {
+    background-color: transparent;
+}
+
+#deepFlowBadge {
+    background-color: #343439;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 3px 9px;
+    letter-spacing: 0.8px;
+}
+
+#deepFlowVersion {
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#stitchHeadline {
+    font-family: "Geist", "Segoe UI", "Inter", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #e3e2e8;
+    letter-spacing: -0.4px;
+}
+
+#stitchSubtitle {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #c7c4d7;
+}
+
+#stitchTimerContainer {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+#stitchTimerContainer QLabel {
+    background-color: transparent;
+}
+
+#targetDurationLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #c7c4d7;
+    letter-spacing: 0.8px;
+}
+
+#readyStatusLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0c1ff;
+    letter-spacing: 0.5px;
+}
+
+#stitchCountdownDisplay {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 42px;
+    font-weight: 700;
+    color: #e3e2e8;
+    letter-spacing: 2px;
+    background-color: transparent;
+}
+
+#presetPill {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    padding: 5px 12px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 26px;
+    max-height: 26px;
+}
+
+#presetPill:hover {
+    background-color: #343439;
+    color: #e3e2e8;
+}
+
+#presetPillActive {
+    background-color: #c0c1ff;
+    color: #1000a9;
+    border: 1px solid #c0c1ff;
+    border-radius: 13px;
+    padding: 5px 12px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    min-height: 26px;
+    max-height: 26px;
+}
+
+#stitchSetTimerBtn {
+    background-color: #c0c1ff;
+    color: #1000a9;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: "Geist", "Segoe UI", "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#stitchSetTimerBtn:hover {
+    background-color: #e1e0ff;
+}
+
+#stitchSetTimerBtn:pressed {
+    background-color: #8083ff;
+    color: #0d0096;
+}
+
+#streakBox {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+#streakBox QLabel {
+    background-color: transparent;
+}
+
+#streakText {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #c7c4d7;
+}
+
+#streakHighlight {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #e3e2e8;
+}
+
+#bottomBadgeText {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+/* =========================================================================
+   Stitch Duration Selector Modal Components (Dark Mode)
+   ========================================================================= */
+
+#durationDialogCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 16px;
+}
+
+#dialogHeader {
+    background-color: #1a1b20;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    padding-bottom: 6px;
+}
+
+#dialogHeaderTitle {
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#dialogHeaderSub {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #c7c4d7;
+    background-color: transparent;
+}
+
+#dialogCloseBtn {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+}
+
+#dialogCloseBtn:hover {
+    background-color: #343439;
+    color: #e3e2e8;
+}
+
+#sectionHeaderLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #908fa0;
+    letter-spacing: 0.8px;
+    background-color: transparent;
+}
+
+#recommendedTag {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0c1ff;
+    background-color: transparent;
+}
+
+/* Preset Cards */
+#presetCard {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+#presetCard:hover {
+    background-color: #292a2e;
+    border-color: #343439;
+}
+
+#presetCardSelected {
+    background-color: #2f3aa3;
+    border: 1.5px solid #8083ff;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+#presetCardTitle {
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#presetCardSub {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 11px;
+    color: #c7c4d7;
+    background-color: transparent;
+}
+
+#presetCardSubSelected {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 11px;
+    color: #bdc2ff;
+    background-color: transparent;
+}
+
+#presetIconBox {
+    background-color: #343439;
+    border-radius: 8px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+#presetIconBoxSelected {
+    background-color: #8083ff;
+    border-radius: 8px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+QLabel#presetBadge, #presetBadge {
+    background-color: #343439;
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 2px 6px;
+    letter-spacing: 0.2px;
+}
+
+QLabel#presetBadgeSelected, #presetBadgeSelected {
+    background-color: #8083ff;
+    color: #0d0096;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 2px 6px;
+    letter-spacing: 0.2px;
+}
+
+/* Custom Precision Section */
+#customPrecisionContainer {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+#stepperBox {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+    padding: 4px 8px;
+    min-height: 44px;
+    max-height: 44px;
+}
+
+#stepperBtn {
+    background-color: #1f1f24;
+    color: #e3e2e8;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+}
+
+#stepperBtn:hover {
+    background-color: #292a2e;
+}
+
+#stepperVal {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: #c0c1ff;
+    background-color: transparent;
+}
+
+#applyCustomBtn {
+    background-color: #292a2e;
+    color: #e3e2e8;
+    border: 1px solid #343439;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    min-height: 36px;
+}
+
+#applyCustomBtn:hover {
+    background-color: #343439;
+    border-color: #8083ff;
+}
+
+/* Flow Telemetry Box */
+#telemetryContainer {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+#telemetryHeaderLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #c0c1ff;
+    letter-spacing: 0.8px;
+}
+
+#telemetryBodyLabel {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #c7c4d7;
+}
+
+/* Dialog Footer */
+#dialogFooter {
+    background-color: #0d0e12;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-top: 1px solid #292a2e;
+    padding: 12px 18px;
+}
+
+#dialogCancelBtn {
+    background-color: #1f1f24;
+    color: #c7c4d7;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    min-height: 38px;
+}
+
+#dialogCancelBtn:hover {
+    background-color: #292a2e;
+    color: #e3e2e8;
+}
+
+#dialogConfirmBtn {
+    background-color: #c0c1ff;
+    color: #1000a9;
+    border: none;
+    border-radius: 8px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 22px;
+    min-height: 38px;
+}
+
+#dialogConfirmBtn:hover {
+    background-color: #e1e0ff;
+}
+
+#dialogConfirmBtn:pressed {
+    background-color: #8083ff;
+    color: #0d0096;
+}
+
+/* =========================================================================
+   STITCH UI REDESIGN - SESSION SETUP SCREEN (DARK SANCTUARY)
+   ========================================================================= */
+
+#sessionSetupScroll {
+    background: transparent;
+    border: none;
+}
+
+#setupBreadcrumbBtn {
+    background-color: #1a1b20;
+    color: #c7c4d7;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+}
+
+#setupBreadcrumbBtn:hover {
+    background-color: #292a2e;
+    color: #e3e2e8;
+}
+
+#setupBreadcrumbBadge {
+    background-color: #1f1f24;
+    color: #c7c4d7;
+    border-radius: 9999px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+}
+
+#isolatedEnvBadge {
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    background-color: transparent;
+}
+
+#setupStageOverline {
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background-color: transparent;
+}
+
+#setupStageTitle {
+    color: #e3e2e8;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background-color: transparent;
+}
+
+#setupStageSub {
+    color: #c7c4d7;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    background-color: transparent;
+}
+
+#setupStatusChipsBox {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+}
+
+#setupStatusChipActive {
+    background-color: #343439;
+    color: #e3e2e8;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+#setupStatusChip {
+    background-color: transparent;
+    color: #c7c4d7;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+}
+
+#previewDialog {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+/* Selected Duration Banner */
+#selectedDurationCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+#durationGaugeBox {
+    background-color: #343439;
+    border-radius: 14px;
+    min-width: 54px;
+    max-width: 54px;
+    min-height: 54px;
+    max-height: 54px;
+}
+
+#durationTagLabel {
+    color: #908fa0;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    background-color: transparent;
+}
+
+#durationTagBadge {
+    color: #d2bbff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+#durationHeadline {
+    color: #e3e2e8;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    background-color: transparent;
+}
+
+#durationRechargeLabel {
+    color: #c7c4d7;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 11px;
+    background-color: transparent;
+}
+
+#hudClockBox {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 8px 18px;
+}
+
+#hudClockTag {
+    color: #908fa0;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    background-color: transparent;
+}
+
+#hudClockDisplay {
+    color: #e3e2e8;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background-color: transparent;
+}
+
+#statusPillItem {
+    background-color: #343439;
+    color: #e3e2e8;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+}
+
+#statusPillSecondary {
+    background-color: #1f1f24;
+    color: #bdc2ff;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+}
+
+/* Study Materials Section */
+#studyMaterialsTitle {
+    color: #e3e2e8;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: transparent;
+}
+
+#filesAttachedBadge {
+    background-color: #343439;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 2px 10px;
+}
+
+#browseLibraryBtn {
+    background-color: #2f3aa3;
+    color: #e0e0ff;
+    border: 1px solid #494bd6;
+    border-radius: 8px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+
+#browseLibraryBtn:hover {
+    background-color: #3d4bc6;
+}
+
+/* File Drop Zone */
+#fileDropZone {
+    background-color: #1a1b20;
+    border: 1.5px dashed #343439;
+    border-radius: 16px;
+    padding: 24px 18px;
+}
+
+#fileDropZone:hover {
+    background-color: #1f1f24;
+    border-color: #8083ff;
+}
+
+#fileDropZoneActive {
+    background-color: #24253a;
+    border: 1.5px dashed #8083ff;
+    border-radius: 16px;
+    padding: 24px 18px;
+}
+
+#dropCloudIconBox {
+    background-color: #343439;
+    border-radius: 14px;
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 48px;
+    max-height: 48px;
+}
+
+#dropZoneTitle {
+    color: #e3e2e8;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+#dropZoneSub {
+    color: #c7c4d7;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 11.5px;
+    background-color: transparent;
+}
+
+#uploadFilesActionBtn {
+    background-color: #343439;
+    color: #e3e2e8;
+    border: 1px solid #464554;
+    border-radius: 10px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+}
+
+#uploadFilesActionBtn:hover {
+    background-color: #8083ff;
+    color: #0d0096;
+    border-color: #8083ff;
+}
+
+/* Uploaded File Cards */
+#readyForLaunchHeader {
+    color: #908fa0;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    background-color: transparent;
+}
+
+#stitchFileCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+#stitchFileCard:hover {
+    background-color: #1f1f24;
+    border-color: #343439;
+}
+
+#fileCardName {
+    color: #e3e2e8;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+#fileCardMeta {
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    background-color: transparent;
+}
+
+#fileCardReady {
+    color: #bdc2ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+#fileTypeBadgePill {
+    background-color: #343439;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+#fileActionBtn {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 28px;
+    max-width: 28px;
+    min-height: 28px;
+    max-height: 28px;
+}
+
+#fileActionBtn:hover {
+    background-color: #343439;
+    color: #e3e2e8;
+}
+
+#fileDeleteBtn {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 28px;
+    max-width: 28px;
+    min-height: 28px;
+    max-height: 28px;
+}
+
+#fileDeleteBtn:hover {
+    background-color: #93000a;
+    color: #ffb4ab;
+}
+
+#fileEmptyCard {
+    background-color: #1a1b20;
+    border: 1px dashed #292a2e;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Launch Session Section */
+#launchSessionCard {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 16px;
+    padding: 22px 20px;
+}
+
+#launchTelemetryBadge {
+    color: #d2bbff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background-color: transparent;
+}
+
+#startFocusSessionBtn {
+    background-color: #8083ff;
+    color: #0d0096;
+    border: none;
+    border-radius: 9999px;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 36px;
+}
+
+#startFocusSessionBtn:hover {
+    background-color: #989bff;
+}
+
+#startFocusSessionBtn:pressed {
+    background-color: #6569eb;
+}
+
+#launchFooterSub {
+    color: #908fa0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    background-color: transparent;
+}
+
+/* =========================================================================
+   Focus Workspace / Focus Session Redesign (Google Stitch Parity)
+   ========================================================================= */
+
+/* Top Session Control Bar HUD */
+#focusTopHud {
+    background-color: #0d0e12;
+    border-bottom: 1px solid #292a2e;
+    min-height: 52px;
+    max-height: 52px;
+}
+
+#focusEndSessionBtn {
+    background-color: #1f1f24;
+    border: 1px solid #343439;
+    border-radius: 8px;
+    color: #c7c4d7;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+}
+
+#focusEndSessionBtn:hover {
+    background-color: #292a2e;
+    color: #ffb4ab;
+    border-color: #93000a;
+}
+
+#focusBrandTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #e3e2e8;
+    letter-spacing: -0.3px;
+    background-color: transparent;
+}
+
+#focusTimerHud {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 4px 14px;
+}
+
+#focusStatusPill {
+    background-color: #343439;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    border-radius: 9999px;
+    padding: 3px 10px;
+}
+
+#focusStatusPillPaused {
+    background-color: #450a0a;
+    color: #fca5a5;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    border-radius: 9999px;
+    padding: 3px 10px;
+}
+
+#focusTimerCountdown {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: #e3e2e8;
+    letter-spacing: 1.5px;
+    background-color: transparent;
+}
+
+#focusHudIconBtn {
+    background-color: #292a2e;
+    border: 1px solid #343439;
+    border-radius: 8px;
+    color: #e3e2e8;
+    font-size: 13px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    padding: 0px;
+}
+
+#focusHudIconBtn:hover {
+    background-color: #8083ff;
+    color: #0d0096;
+    border-color: #8083ff;
+}
+
+#focusCompanionCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    padding: 4px 10px;
+}
+
+#focusCompanionName {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusCompanionStatus {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+/* Left Sidebar — Study Resources */
+#focusSidebarCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+#focusSidebarHeaderTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusResourceBadge {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 1px 7px;
+}
+
+#focusSidebarAddBtn {
+    background-color: #1f1f24;
+    border: 1px solid #343439;
+    border-radius: 8px;
+    color: #c0c1ff;
+    font-size: 14px;
+    min-width: 28px;
+    max-width: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0px;
+}
+
+#focusSidebarAddBtn:hover {
+    background-color: #343439;
+    color: #ffffff;
+}
+
+#focusResourceCard {
+    background-color: #1f1f24;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+#focusResourceCard:hover {
+    background-color: #292a2e;
+    border-color: #343439;
+}
+
+#focusResourceCardActive {
+    background-color: #292a2e;
+    border: 1px solid #464554;
+    border-left: 4px solid #8083ff;
+    border-radius: 8px;
+}
+
+#focusResourceCardTitle {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusResourceCardMeta {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+#focusDropSlate {
+    background-color: #0d0e12;
+    border: 1px dashed #343439;
+    border-radius: 10px;
+}
+
+#focusDropSlate:hover {
+    background-color: #1f1f24;
+    border-color: #8083ff;
+}
+
+#focusDropSlateTitle {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #c7c4d7;
+    background-color: transparent;
+}
+
+#focusDropSlateSub {
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+#focusProgressCard {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+}
+
+#focusProgressTitle {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusProgressSub {
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+/* Center Workspace — Document Viewer */
+#focusDocViewerCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+#focusDocToolbar {
+    background-color: #1f1f24;
+    border-bottom: 1px solid #292a2e;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    min-height: 42px;
+}
+
+#focusDocTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusDocHudBox {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+}
+
+#focusDocHudBtn {
+    background: transparent;
+    border: none;
+    color: #908fa0;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 24px;
+    max-width: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    padding: 0px;
+}
+
+#focusDocHudBtn:hover {
+    color: #e3e2e8;
+    background-color: #292a2e;
+    border-radius: 4px;
+}
+
+#focusDocPagerLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #e3e2e8;
+    background-color: transparent;
+    padding: 0px 4px;
+}
+
+#focusDocZoomLabel {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    color: #908fa0;
+    background-color: transparent;
+    padding: 0px 4px;
+}
+
+#focusDocReadingSlate {
+    background-color: #0d0e12;
+    border: none;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #c7c4d7;
+    line-height: 1.6;
+    padding: 18px;
+}
+
+#focusDocFooterBar {
+    background-color: #1a1b20;
+    border-top: 1px solid #292a2e;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    min-height: 34px;
+}
+
+#focusDocFooterNote {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-style: italic;
+    color: #908fa0;
+    background-color: transparent;
+}
+
+/* Center Workspace — Session Tasks */
+#focusTasksCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+#focusTasksTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusTasksProgressBadge {
+    background-color: #2f3aa3;
+    color: #e0e0ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 2px 10px;
+}
+
+#focusTaskInputBox {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+    padding: 2px 6px;
+}
+
+#focusTaskInputField {
+    background: transparent;
+    border: none;
+    color: #e3e2e8;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    padding: 6px;
+}
+
+#focusTaskAddBtn {
+    background-color: #8083ff;
+    color: #0d0096;
+    border: none;
+    border-radius: 8px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 6px 14px;
+}
+
+#focusTaskAddBtn:hover {
+    background-color: #989bff;
+}
+
+#focusTaskRow {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+}
+
+#focusTaskRow:hover {
+    background-color: #292a2e;
+}
+
+#focusTaskTitle {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusTaskTitleDone {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    color: #908fa0;
+    text-decoration: line-through;
+    background-color: transparent;
+}
+
+#focusTaskStatusDone {
+    background-color: #0d0e12;
+    color: #908fa0;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+#focusTaskStatusProgress {
+    background-color: #1a1b20;
+    color: #bdc2ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+#focusTaskStatusNext {
+    background-color: #0d0e12;
+    color: #908fa0;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+/* Right Sidebar — LockIn AI Copilot */
+#focusAiPanelCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 14px;
+}
+
+#focusAiHeader {
+    background-color: #1f1f24;
+    border-bottom: 1px solid #292a2e;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    min-height: 42px;
+}
+
+#focusAiTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#focusAiSubtitle {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    color: #bdc2ff;
+    background-color: transparent;
+}
+
+#focusAiHeaderBtn {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 6px;
+    color: #908fa0;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+}
+
+#focusAiHeaderBtn:hover {
+    color: #e3e2e8;
+    background-color: #292a2e;
+}
+
+#focusAiQuickChip {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 9999px;
+    color: #c7c4d7;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+}
+
+#focusAiQuickChip:hover {
+    background-color: #292a2e;
+    color: #c0c1ff;
+    border-color: #8083ff;
+}
+
+#focusUserChatBubble {
+    background-color: #8083ff;
+    color: #0d0096;
+    border-radius: 12px;
+    border-bottom-right-radius: 2px;
+    padding: 8px 12px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#focusAiChatBubble {
+    background-color: #1f1f24;
+    color: #e3e2e8;
+    border: 1px solid #292a2e;
+    border-radius: 12px;
+    border-top-left-radius: 2px;
+    padding: 8px 12px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+}
+
+#focusAiCopyBtn {
+    background: transparent;
+    border: none;
+    color: #908fa0;
+    font-size: 10px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    padding: 2px 4px;
+}
+
+#focusAiCopyBtn:hover {
+    color: #e3e2e8;
+}
+
+#focusAiInputDock {
+    background-color: #1f1f24;
+    border-top: 1px solid #292a2e;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    padding: 8px;
+}
+
+#focusAiInputField {
+    background-color: #0d0e12;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+    color: #e3e2e8;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    padding: 6px 8px;
+}
+
+#focusAiSendBtn {
+    background-color: #8083ff;
+    color: #0d0096;
+    border: none;
+    border-radius: 8px;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    padding: 0px;
+}
+
+#focusAiSendBtn:hover {
+    background-color: #989bff;
+}
+
+/* End Session Confirmation Dialog */
+#endSessionDialogCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+#endSessionTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffb4ab;
+    background-color: transparent;
+}
+
+#endSessionBody {
+    color: #c7c4d7;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    background-color: transparent;
+}
+
+#endSessionCancelBtn {
+    background-color: #1f1f24;
+    border: 1px solid #343439;
+    border-radius: 8px;
+    color: #e3e2e8;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+}
+
+#endSessionCancelBtn:hover {
+    background-color: #292a2e;
+}
+
+#endSessionConfirmBtn {
+    background-color: #93000a;
+    border: 1px solid #ffb4ab;
+    border-radius: 8px;
+    color: #ffdad6;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+}
+
+#endSessionConfirmBtn:hover {
+    background-color: #ba1a1a;
+    color: #ffffff;
+}
+
+/* =========================================================================
+   Context-Aware Pop-Up Quiz Modal (Dark Sanctuary)
+   ========================================================================= */
+
+#quizDialogCard {
+    background-color: #1a1b20;
+    border: 1px solid #292a2e;
+    border-radius: 16px;
+}
+
+#dialogConfirmBtn:disabled {
+    background-color: #292a2e;
+    color: #706f80;
+}
+
+#quizScorePill {
+    background-color: #292a2e;
+    color: #c0c1ff;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 4px 10px;
+}
+
+#quizSourceBadge {
+    background-color: #0d0e12;
+    color: #bdc2ff;
+    border: 1px solid #292a2e;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+#quizQuestionLabel {
+    font-family: "Geist", "Inter", "Segoe UI", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e3e2e8;
+    line-height: 1.45;
+    background-color: transparent;
+}
+
+#quizOptionCard {
+    background-color: #1f1f24;
+    border: 1px solid #292a2e;
+    border-radius: 10px;
+}
+
+#quizOptionCard:hover {
+    background-color: #292a2e;
+    border-color: #464554;
+}
+
+#quizOptionCardSelected {
+    background-color: #2f3aa3;
+    border: 1.5px solid #8083ff;
+    border-radius: 10px;
+}
+
+#quizOptionCardCorrect {
+    background-color: #132a20;
+    border: 1.5px solid #34d399;
+    border-radius: 10px;
+}
+
+#quizOptionCardWrong {
+    background-color: #361518;
+    border: 1.5px solid #f87171;
+    border-radius: 10px;
+}
+
+#quizOptionRadio {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c7c4d7;
+    background-color: transparent;
+}
+
+#quizOptionLetter {
+    background-color: #292a2e;
+    color: #c7c4d7;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#quizOptionLetterSelected {
+    background-color: #8083ff;
+    color: #0d0096;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#quizOptionLetterCorrect {
+    background-color: #34d399;
+    color: #06281c;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#quizOptionLetterWrong {
+    background-color: #f87171;
+    color: #3b080c;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#quizOptionText {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#quizFeedbackSuccess {
+    background-color: #132a20;
+    border: 1px solid #2a6f51;
+    border-radius: 10px;
+}
+
+#quizFeedbackError {
+    background-color: #311519;
+    border: 1px solid #93000a;
+    border-radius: 10px;
+}
+
+#quizFeedbackTitle {
+    font-family: "Geist", "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e3e2e8;
+    background-color: transparent;
+}
+
+#quizFeedbackStats {
+    font-family: "JetBrains Mono", "Consolas", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #c0c1ff;
+    background-color: transparent;
+}
+
+#quizFeedbackAnswer {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffb4ab;
+    background-color: transparent;
+}
+
+#quizFeedbackBody {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #c7c4d7;
+    line-height: 1.45;
+    background-color: transparent;
+}

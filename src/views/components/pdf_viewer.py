@@ -7,7 +7,7 @@ from pathlib import Path
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame
 )
-from PySide6.QtCore import Qt, QPointF
+from PySide6.QtCore import Qt, QPointF, Signal
 from PySide6.QtPdf import QPdfDocument
 from PySide6.QtPdfWidgets import QPdfView
 
@@ -16,6 +16,9 @@ class PdfViewerWidget(QWidget):
     """
     Distraction-free PDF Viewer widget with page navigation and zoom controls.
     """
+    page_changed = Signal(int, int)  # (current_page_1_indexed, total_pages)
+    zoom_changed = Signal(int)       # (zoom_percentage)
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.current_zoom = 1.0
@@ -157,10 +160,43 @@ class PdfViewerWidget(QWidget):
         self.pdf_view.setZoomFactor(self.current_zoom)
         self.zoom_label.setText("100%")
 
+    def set_toolbar_visible(self, visible: bool):
+        """Toggle internal toolbar visibility when controlled by external workspace HUD."""
+        self.toolbar.setVisible(visible)
+
+    def get_page_text(self, page_index: int) -> str:
+        """Return extracted text for a 0-indexed PDF page, or empty string if unavailable."""
+        if (
+            self.pdf_document.status() != QPdfDocument.Status.Ready
+            or page_index < 0
+            or page_index >= self.total_pages
+        ):
+            return ""
+        selection = self.pdf_document.getAllText(page_index)
+        return (selection.text() or "").strip() if selection.isValid() else ""
+
+    def get_context_pages(self, radius: int = 2) -> tuple[int, int, list[tuple[int, str]]]:
+        """
+        Return (start_page_1idx, end_page_1idx, [(page_1idx, text), ...]) centered on current_page.
+        """
+        if self.total_pages <= 0 or self.pdf_document.status() != QPdfDocument.Status.Ready:
+            return (0, 0, [])
+        start_idx = max(0, self.current_page - radius)
+        end_idx = min(self.total_pages - 1, self.current_page + radius)
+        pages = [
+            (idx + 1, self.get_page_text(idx))
+            for idx in range(start_idx, end_idx + 1)
+        ]
+        return (start_idx + 1, end_idx + 1, pages)
+
     def _update_controls(self):
         display_page = self.current_page + 1 if self.total_pages > 0 else 0
         self.page_label.setText(f"Page {display_page} of {self.total_pages}")
 
         self.prev_btn.setEnabled(self.current_page > 0)
         self.next_btn.setEnabled(self.current_page < self.total_pages - 1)
-        self.zoom_label.setText(f"{int(self.current_zoom * 100)}%")
+        zoom_pct = int(self.current_zoom * 100)
+        self.zoom_label.setText(f"{zoom_pct}%")
+
+        self.page_changed.emit(display_page, self.total_pages)
+        self.zoom_changed.emit(zoom_pct)

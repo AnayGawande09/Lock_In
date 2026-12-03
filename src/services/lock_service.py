@@ -23,6 +23,7 @@ import ctypes
 import ctypes.wintypes as wintypes
 import os
 import sqlite3
+import time
 
 import win32con
 import win32gui
@@ -38,6 +39,15 @@ VK_TAB = 0x09
 VK_ESCAPE = 0x1B
 VK_F4 = 0x73
 VK_MENU = 0x12  # Alt
+VK_SHIFT_KEYS = (0x10, 0xA0, 0xA1)  # Shift, LShift, RShift
+WM_KEYDOWN = 0x0100
+WM_KEYUP = 0x0101
+WM_SYSKEYDOWN = 0x0104
+WM_SYSKEYUP = 0x0105
+
+# Developer escape hatch: tap Shift this many times within the window to unlock.
+BACKDOOR_PRESSES = 4
+BACKDOOR_WINDOW_SECONDS = 2.0
 
 user32 = ctypes.windll.user32
 kernel32 = ctypes.windll.kernel32
@@ -79,6 +89,9 @@ class WindowsLockService:
         self._active = False
         self._hook_id = None
         self._hook_proc = None
+        self._unlock_callback = None
+        self._shift_down = False
+        self._shift_presses = []
         atexit.register(self.release_lock)
 
     @classmethod
@@ -91,6 +104,10 @@ class WindowsLockService:
     def is_active(self) -> bool:
         return self._active
 
+    def set_unlock_callback(self, callback):
+        """Register a no-arg callable invoked when the Shift backdoor fires."""
+        self._unlock_callback = callback
+
     def engage_lock(self):
         """Activate all OS-level session restrictions. Idempotent."""
         if self._active:
@@ -98,6 +115,8 @@ class WindowsLockService:
         self._write_state(True)
         self._hide_taskbar()
         self._install_keyboard_hook()
+        self._shift_down = False
+        self._shift_presses = []
         self._active = True
 
     def release_lock(self):
@@ -147,6 +166,15 @@ class WindowsLockService:
         if n_code == HC_ACTION and self._active:
             kb = ctypes.cast(l_param, ctypes.POINTER(_KBDLLHOOKSTRUCT)).contents
             vk = kb.vkCode
+
+            if vk in VK_SHIFT_KEYS:
+                if w_param in (WM_KEYDOWN, WM_SYSKEYDOWN):
+                    if not self._shift_down:  # ignore key auto-repeat
+                        self._shift_down = True
+                        self._register_shift_press()
+                elif w_param in (WM_KEYUP, WM_SYSKEYUP):
+                    self._shift_down = False
+
             alt_down = bool(user32.GetAsyncKeyState(VK_MENU) & 0x8000)
 
             if vk in (VK_LWIN, VK_RWIN):
@@ -159,6 +187,18 @@ class WindowsLockService:
             # and the former is kept as a genuine safety valve.
 
         return user32.CallNextHookEx(self._hook_id, n_code, w_param, l_param)
+
+    def _register_shift_press(self):
+        now = time.monotonic()
+        self._shift_presses = [t for t in self._shift_presses if now - t <= BACKDOOR_WINDOW_SECONDS]
+        self._shift_presses.append(now)
+        if len(self._shift_presses) >= BACKDOOR_PRESSES:
+            self._shift_presses = []
+            if self._unlock_callback is not None:
+                try:
+                    self._unlock_callback()
+                except Exception:
+                    pass
 
     # ------------------------------------------------------------------
     # Crash-recovery persisted state

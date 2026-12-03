@@ -13,7 +13,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('src/styles/dark.qss', 'src/styles'), ('src/styles/light.qss', 'src/styles')],
+    datas=[('src/styles/dark.qss', 'src/styles'), ('src/styles/light.qss', 'src/styles'), ('assets/logo.png', 'assets'), ('assets/mascot.png', 'assets')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

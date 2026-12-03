@@ -7,6 +7,39 @@ from pathlib import Path
 APP_NAME = "LockIn"
 APP_TAGLINE = "Ready to focus?"
 
+# User Profile Configuration
+DEFAULT_USERNAME = "User"
+_current_user_name = None
+
+def get_current_user_name() -> str:
+    """
+    Returns the configured user name.
+    Checks runtime setting, then LOCKIN_USER_NAME env var, defaulting to 'User'.
+    """
+    global _current_user_name
+    if _current_user_name:
+        return _current_user_name
+    import os
+    env_name = os.getenv("LOCKIN_USER_NAME", "").strip()
+    return env_name if env_name else DEFAULT_USERNAME
+
+def set_current_user_name(name: str):
+    """Sets runtime user name."""
+    global _current_user_name
+    _current_user_name = name.strip() if name else None
+
+
+# Context-Aware Pop-Up Quiz Configuration
+QUIZ_ENABLED = True
+QUIZ_DEFAULT_INTERVAL_SECONDS = 15 * 60          # Normal production interval (15 minutes = 900 seconds)
+QUIZ_INTERVAL_SECONDS = QUIZ_DEFAULT_INTERVAL_SECONDS  # Active quiz interval (900 seconds)
+QUIZ_INITIAL_DELAY_SECONDS = QUIZ_INTERVAL_SECONDS
+QUIZ_MIN_CONTEXT_CHARS = 120           # Minimum usable text floor
+QUIZ_TARGET_CONTEXT_CHARS = 1500       # Target chars when expanding nearby PDF pages
+QUIZ_CONTEXT_WINDOW_CHARS = 4000       # Max document context characters passed to generator
+QUIZ_MAX_HISTORY = 25                  # Session history size for preventing repeated questions
+QUIZ_IDLE_POLL_MS = 2000               # Retry delay (ms) when deferring quiz during active input
+
 # Theme Soft Color Palettes
 SOFT_PALETTES = {
     "dark": {
